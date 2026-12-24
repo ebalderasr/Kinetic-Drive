@@ -1,0 +1,12 @@
+{
+  "name": "Kinetic Drive",
+  "subtitle": "Culture kinetics",
+  "repo": "Kinetic-Drive",
+  "citation": "Kinetic Drive: Batch and fed-batch kinetics for teaching",
+  "mark": "logo_app.png",
+  "animation": "pending",
+  "legacy_mark": true,
+  "header_extra": "<button id=\"langBtn\" class=\"btn-md-text-sm\" type=\"button\">ES / EN</button>",
+  "license": "LICENSE",
+  "title_id": "heroTitle"
+}
