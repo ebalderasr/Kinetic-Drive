@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Kinetic Drive</title>
+  <desc>Una K abierta y una pendiente ascendente para las tasas cinéticas.</desc>
+  <g stroke="#1a73e8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 18V110 M104 18 58 64 104 110" stroke-width="9"/>
+    <path d="M40 98 48 37 M39 44 48 37 55 47" stroke-width="5.5"/>
+  </g>
+</svg>
