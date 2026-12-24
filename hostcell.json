@@ -5,7 +5,8 @@
   "citation": "Kinetic Drive: Batch and fed-batch kinetics for teaching",
   "mark": "assets/brand/kinetic-drive-mark.svg",
   "animation": "pending",
-  "header_extra": "<button id=\"langBtn\" class=\"btn-md-text-sm\" type=\"button\">ES / EN</button>",
+  "header_extra": "",
   "license": "LICENSE",
-  "title_id": "heroTitle"
+  "title_id": "heroTitle",
+  "footer_extra": "<button id=\"langBtn\" type=\"button\" aria-label=\"Change language\">ES / EN</button>"
 }

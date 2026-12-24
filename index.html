@@ -29,6 +29,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/kinetic-drive-favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/kinetic-drive-mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/kinetic-drive-icon-180.png">
+<link rel="stylesheet" href="assets/brand/shell.css">
 </head>
 <body class="hc-legacy hc-kinetic">
   <div aria-hidden="true" class="mesh-bg">
@@ -51,9 +52,9 @@
       </div>
     </div>
     <div class="hc-header-right">
-      <button id="langBtn" class="btn-md-text-sm" type="button">ES / EN</button>
-      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-about">What is Kinetic Drive?</button>
-      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-how">How it works</button>
+      <div class="hc-header-controls"></div>
+      <div class="hc-header-help"><button type="button" class="btn-md-text-sm" data-hc-dialog="hc-about">About</button>
+      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-how">How it works</button></div>
     </div>
   </header>
 <!-- /hostcell:header -->
@@ -74,7 +75,7 @@
         <div>
           <div id="section1Chip" class="chip chip-indigo">Sección 1 · Lote</div>
           <h2 id="section1Title" class="mt-3 text-xl font-black tracking-tight sm:text-2xl">Cálculos en cultivo en lote</h2>
-          <p id="section1Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">Esta sección usa <code>Datos_lote.csv</code>. La primera fila del archivo se ignora como metadato y todas las tasas se calculan con base en concentración e IVCD, como en un cultivo sin alimentación.</p>
+          <p id="section1Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">Usa <code>Datos_lote.csv</code> para calcular tasas a partir de la concentración y la IVCD.</p>
         </div>
       </div>
 
@@ -99,12 +100,12 @@
         </div>
 
         <div class="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
-          <div class="metric-compact"><div id="mLabelDt" class="label">Δt</div><div id="deltaTimeOut" class="value mono">—</div></div>
-          <div class="metric-compact"><div id="mLabelMu" class="label">μ</div><div id="muOut" class="value mono" style="color:#1A8A3A;">—</div></div>
-          <div class="metric-compact"><div id="mLabelIvcd" class="label">IVCD</div><div id="ivcdOutCompact" class="value mono" style="color:#0066CC;">—</div></div>
-          <div class="metric-compact"><div id="mLabelQglc" class="label">qGlc</div><div id="qGlcOut" class="value mono" style="color:#C75300;">—</div></div>
-          <div class="metric-compact"><div id="mLabelQLac" class="label">qLac</div><div id="qLacOut" class="value mono" style="color:#5AC8FA;">—</div></div>
-          <div class="metric-compact"><div id="mLabelQp" class="label">qP</div><div id="qPOut" class="value mono" style="color:#C0003C;">—</div></div>
+          <div class="metric-compact"><div id="mLabelDt" class="label">Δt</div><div id="deltaTimeOut" class="value mono">N/A</div></div>
+          <div class="metric-compact"><div id="mLabelMu" class="label">μ</div><div id="muOut" class="value mono" style="color:#1A8A3A;">N/A</div></div>
+          <div class="metric-compact"><div id="mLabelIvcd" class="label">IVCD</div><div id="ivcdOutCompact" class="value mono" style="color:#0066CC;">N/A</div></div>
+          <div class="metric-compact"><div id="mLabelQglc" class="label">qGlc</div><div id="qGlcOut" class="value mono" style="color:#C75300;">N/A</div></div>
+          <div class="metric-compact"><div id="mLabelQLac" class="label">qLac</div><div id="qLacOut" class="value mono" style="color:#5AC8FA;">N/A</div></div>
+          <div class="metric-compact"><div id="mLabelQp" class="label">qP</div><div id="qPOut" class="value mono" style="color:#C0003C;">N/A</div></div>
         </div>
         <p id="intervalExampleNote" class="inline-note mt-4">El lote se interpreta completamente con cambios de concentración e IVCD trapezoidal.</p>
       </div>
@@ -216,7 +217,7 @@
         <div>
           <div id="section2Chip" class="chip chip-blue">Sección 2 · Lote alimentado</div>
           <h2 id="section2Title" class="mt-3 text-xl font-black tracking-tight sm:text-2xl">Cálculos en lote alimentado</h2>
-          <p id="section2Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">Esta sección usa <code>Datos_lote_alimentado.csv</code>. Los intervalos <code>FALSE → TRUE</code> se excluyen porque reflejan la adición de alimento. Antes del primer feed se usa concentración e IVCD; después del feed, el método correcto cambia a masas totales e ITVC.</p>
+          <p id="section2Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">Se excluyen los intervalos de alimentación. Antes del primer feed se usa concentración e IVCD. Después se usan masas totales e ITVC.</p>
         </div>
       </div>
 
@@ -229,7 +230,7 @@
             </div>
             <p id="fedSelectorLead" class="interval-desc">Selecciona inicio y fin del intervalo. El sistema detecta automáticamente el método según la etapa del cultivo.</p>
           </div>
-          <div id="fedModeChip" class="chip chip-indigo" style="flex-shrink:0;">—</div>
+          <div id="fedModeChip" class="chip chip-indigo" style="flex-shrink:0;">N/A</div>
         </div>
 
         <div class="mt-4 space-y-3">
@@ -244,22 +245,22 @@
         </div>
 
         <div class="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
-          <div class="metric-compact"><div id="fedLabelDt" class="label">Δt</div><div id="fedDeltaTimeOut" class="value mono">—</div></div>
-          <div class="metric-compact"><div id="fedMetricMu" class="label">μ</div><div id="fedMuOut" class="value mono" style="color:#1A8A3A;">—</div></div>
+          <div class="metric-compact"><div id="fedLabelDt" class="label">Δt</div><div id="fedDeltaTimeOut" class="value mono">N/A</div></div>
+          <div class="metric-compact"><div id="fedMetricMu" class="label">μ</div><div id="fedMuOut" class="value mono" style="color:#1A8A3A;">N/A</div></div>
           <div class="metric-compact">
             <div id="fedMetricIvcd" class="label">IVCD</div>
-            <div id="fedIvcdOut" class="value mono" style="color:#0066CC;">—</div>
+            <div id="fedIvcdOut" class="value mono" style="color:#0066CC;">N/A</div>
             <div id="fedItvcSub" style="display:none; margin-top:8px; padding-top:8px; border-top:1px solid rgba(60,60,67,0.12);">
               <div id="fedMetricItvc" class="label" style="font-size:9.5px;">ITVC</div>
-              <div id="fedItvcOut" class="value mono" style="color:#5856D6; font-size:0.82rem;">—</div>
+              <div id="fedItvcOut" class="value mono" style="color:#5856D6; font-size:0.82rem;">N/A</div>
             </div>
           </div>
-          <div class="metric-compact"><div id="fedMetricQglc" class="label">qGlc</div><div id="fedQGlcOut" class="value mono" style="color:#C75300;">—</div></div>
-          <div class="metric-compact"><div id="fedMetricQlac" class="label">qLac</div><div id="fedQLacOut" class="value mono" style="color:#5AC8FA;">—</div></div>
-          <div class="metric-compact"><div id="fedMetricQp" class="label">qP</div><div id="fedQPOut" class="value mono" style="color:#C0003C;">—</div></div>
+          <div class="metric-compact"><div id="fedMetricQglc" class="label">qGlc</div><div id="fedQGlcOut" class="value mono" style="color:#C75300;">N/A</div></div>
+          <div class="metric-compact"><div id="fedMetricQlac" class="label">qLac</div><div id="fedQLacOut" class="value mono" style="color:#5AC8FA;">N/A</div></div>
+          <div class="metric-compact"><div id="fedMetricQp" class="label">qP</div><div id="fedQPOut" class="value mono" style="color:#C0003C;">N/A</div></div>
         </div>
 
-        <p id="fedExplainNote" class="inline-note mt-4">—</p>
+        <p id="fedExplainNote" class="inline-note mt-4">N/A</p>
       </div>
 
       <div class="grid gap-6 lg:grid-cols-2">
@@ -306,7 +307,7 @@
 
           <article class="formula-card">
             <div class="formula-title" style="color:#C75300;"><span id="fedFQTitle">Tasas específicas</span></div>
-            <p id="fedFQLead" class="formula-sub">Pre-feed usa concentración + IVCD; post-feed usa masas totales (M = C · V/1000) + ITVC.</p>
+            <p id="fedFQLead" class="formula-sub">Pre-feed usa concentración + IVCD. Post-feed usa masas totales (M = C · V/1000) + ITVC.</p>
             <div class="equation">$$q_i=\frac{\Delta M_i}{\Delta ITVC}\quad\text{(post-feed)},\qquad q_i=\frac{\Delta C_i}{IVCD}\quad\text{(pre-feed)}$$</div>
             <p id="fedFQExplain" class="mt-3 text-sm leading-7 mono" style="color:var(--label);"></p>
           </article>
@@ -346,23 +347,23 @@
         <div>
           <div id="section3Chip" class="chip chip-blue">Sección 3 · Comparación de IVCD</div>
           <h2 id="section3Title" class="mt-3 text-xl font-black tracking-tight sm:text-2xl">IVCD trapezoidal vs IVCD logarítmico</h2>
-          <p id="section3Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">El área bajo la curva de crecimiento se puede estimar con la regla trapezoidal o con la integral analítica exacta bajo crecimiento exponencial. Esta sección muestra cuánto difieren ambos métodos sobre los datos reales de lote y explica de dónde viene la forma logarítmica.</p>
+          <p id="section3Lead" class="mt-1 text-sm leading-relaxed max-w-3xl" style="color:var(--secondary-label);">Compara la IVCD trapezoidal con la integral exponencial exacta usando los datos de lote.</p>
         </div>
       </div>
 
       <section class="card p-4">
         <h3 id="logIvcdPlotTitle" class="text-lg font-black">IVCD acumulada sobre los datos de lote</h3>
-        <p id="logIvcdPlotLead" class="subtle mt-1">La línea punteada verde usa la regla trapezoidal; la sólida azul usa la media logarítmica exacta. El área sombreada es el intervalo activo seleccionado en Sección 1.</p>
+        <p id="logIvcdPlotLead" class="subtle mt-1">La línea punteada verde usa la regla trapezoidal. La sólida azul usa la media logarítmica exacta. El área sombreada es el intervalo activo seleccionado en Sección 1.</p>
         <div id="comparePlot" class="plot-box mt-4"></div>
       </section>
 
       <section class="card p-4 sm:p-5">
         <h3 id="compareTitle" class="text-lg font-black">Valores del intervalo activo (Sección 1 · Lote)</h3>
         <div class="mt-4 grid gap-3 grid-cols-2 lg:grid-cols-4">
-          <div class="metric-compact"><div id="compareMetric1" class="label">IVCD trapezoidal</div><div id="trapIvcdOut" class="value mono" style="color:#1A8A3A;">—</div></div>
-          <div class="metric-compact"><div id="compareMetric2" class="label">IVCD logarítmico</div><div id="logIvcdOut" class="value mono" style="color:#0066CC;">—</div></div>
-          <div class="metric-compact"><div id="compareMetric3" class="label">Media logarítmica</div><div id="logMeanOut" class="value mono" style="color:var(--sys-indigo);">—</div></div>
-          <div class="metric-compact"><div id="compareMetric4" class="label">Diferencia relativa</div><div id="ivcdDiffOut" class="value mono" style="color:#C75300;">—</div></div>
+          <div class="metric-compact"><div id="compareMetric1" class="label">IVCD trapezoidal</div><div id="trapIvcdOut" class="value mono" style="color:#1A8A3A;">N/A</div></div>
+          <div class="metric-compact"><div id="compareMetric2" class="label">IVCD logarítmico</div><div id="logIvcdOut" class="value mono" style="color:#0066CC;">N/A</div></div>
+          <div class="metric-compact"><div id="compareMetric3" class="label">Media logarítmica</div><div id="logMeanOut" class="value mono" style="color:var(--sys-indigo);">N/A</div></div>
+          <div class="metric-compact"><div id="compareMetric4" class="label">Diferencia relativa</div><div id="ivcdDiffOut" class="value mono" style="color:#C75300;">N/A</div></div>
         </div>
         <p id="logIvcdCompare" class="subtle mt-3"></p>
       </section>
@@ -378,7 +379,7 @@
         </div>
 
         <div class="card p-4">
-          <h3 id="logIvcdExplainTitle" class="text-lg font-black">Sustitución numérica — intervalo activo</h3>
+          <h3 id="logIvcdExplainTitle" class="text-lg font-black">Sustitución numérica: intervalo activo</h3>
           <p id="logIvcdExplainLead" class="subtle mt-1">Ambos métodos aplicados a los valores del intervalo seleccionado en Sección 1.</p>
           <div id="logIvcdExplain" class="mt-4 space-y-3"></div>
         </div>
@@ -390,7 +391,7 @@
   <footer class="sig">
     <div class="sig-inner">
       <div class="sig-main">
-        <div>
+        <div class="sig-author">
           <p class="sig-person">Emiliano Balderas Ramírez</p>
           <p class="sig-role">Bioengineer · PhD candidate<br>Instituto de Biotecnología, UNAM</p>
           <ul class="sig-social">
@@ -401,21 +402,23 @@
         </div>
         <div class="sig-stage" data-sig-pending aria-hidden="true"></div>
       </div>
-      <nav class="sig-links" aria-label="Related software and project links">
-        <ul>
-          <li><a href="https://hostcell.app/" target="_blank" rel="noopener noreferrer">HostCell Lab Suite</a></li>
+      <nav class="sig-links" aria-label="Suite and project links">
+        <div class="sig-suite">
+          <a href="https://hostcell.app/" target="_blank" rel="noopener noreferrer"><span class="sig-suite-full">HostCell Lab Suite</span><span class="sig-suite-short">HostCell</span></a>
+          <details class="sig-apps" data-hc-apps><summary>Apps</summary><ul>
           <li><a href="https://ebalderasr.github.io/Clonalyzer-2/" target="_blank" rel="noopener noreferrer">Clonalyzer</a></li>
           <li><a href="https://ebalderasr.github.io/ysi-processor/" target="_blank" rel="noopener noreferrer">YSI Processor</a></li>
           <li><a href="https://ebalderasr.github.io/flowjo-sweetspot-web/" target="_blank" rel="noopener noreferrer">FlowJo Sweetspot</a></li>
           <li><a href="https://ebalderasr.github.io/PulseGrowth/" target="_blank" rel="noopener noreferrer">PulseGrowth</a></li>
           <li><a href="https://ebalderasr.github.io/CellSplit/" target="_blank" rel="noopener noreferrer">CellSplit</a></li>
           <li><a href="https://ebalderasr.github.io/BioReact-Lite/" target="_blank" rel="noopener noreferrer">BioReact Lite</a></li>
-        </ul>
-        <ul>
-          <li>Kinetic Drive</li>
-          <li><a href="https://github.com/ebalderasr/Kinetic-Drive" target="_blank" rel="noopener noreferrer">Source code</a></li>
-          <li><a href="https://github.com/ebalderasr/Kinetic-Drive/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
-          <li><a href="https://github.com/ebalderasr/Kinetic-Drive/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          </ul></details>
+        </div>
+        <ul class="sig-project">
+          <li class="sig-language"><button id="langBtn" type="button" aria-label="Change language">ES / EN</button></li>
+          <li><a href="https://github.com/ebalderasr/Kinetic-Drive" target="_blank" rel="noopener noreferrer" aria-label="Source code">Code</a></li>
+          <li><a href="https://github.com/ebalderasr/Kinetic-Drive/issues" target="_blank" rel="noopener noreferrer" aria-label="Report an issue">Issues</a></li>
+          <li><a href="https://github.com/ebalderasr/Kinetic-Drive/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></li>
           <li class="sig-cite"><button type="button" aria-expanded="false" aria-controls="sig-citation" data-sig-cite>Cite</button></li>
         </ul>
       </nav>
@@ -436,11 +439,11 @@
 
 <dialog id="hc-about" class="md-modal intro-modal" aria-labelledby="hc-about-title">
  <div class="md-modal-header"><h2 id="hc-about-title">Kinetic Drive</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
- <div class="md-modal-body"><p class="intro-lead">Kinetic Drive: Batch and fed-batch kinetics for teaching</p></div>
- <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button><button type="button" class="btn-md-primary" data-hc-dialog="hc-how">How it works</button></div></dialog>
+ <div class="md-modal-body"><p class="intro-lead"><span data-hc-lang="es">Explora tasas de crecimiento, metabolismo y productividad en cultivos de lote y lote alimentado.</span><span data-hc-lang="en" hidden>Explore growth, metabolic rates and productivity in batch and fed-batch cultures.</span></p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close><span data-hc-lang="es">Cerrar</span><span data-hc-lang="en" hidden>Close</span></button><button type="button" class="btn-md-primary" data-hc-dialog="hc-how">How it works</button></div></dialog>
 <dialog id="hc-how" class="md-modal intro-modal" aria-labelledby="hc-how-title">
- <div class="md-modal-header"><h2 id="hc-how-title">Kinetic Drive · Method</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
- <div class="md-modal-body"><p>Culture kinetics</p></div>
- <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button></div></dialog>
+ <div class="md-modal-header"><h2 id="hc-how-title"><span data-hc-lang="es">Cómo funciona</span><span data-hc-lang="en" hidden>How it works</span></h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
+ <div class="md-modal-body"><p class="intro-lead"><span data-hc-lang="es">Selecciona un intervalo y revisa sus tasas, integrales y rendimientos. Los intervalos de alimentación se excluyen del cálculo.</span><span data-hc-lang="en" hidden>Select an interval to review rates, cell integrals and yields. Feed intervals are excluded from the calculation.</span></p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close><span data-hc-lang="es">Cerrar</span><span data-hc-lang="en" hidden>Close</span></button></div></dialog>
 </body>
 </html>
